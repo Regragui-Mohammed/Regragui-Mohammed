@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROMPTS = [
     ("./contributions.sh", ROOT / "prompt-contrib.svg", 340),
     ("whoami", ROOT / "prompt-whoami.svg", 244),
+    ("./skills.sh", ROOT / "prompt-skills.svg", 284),
 ]
 
 
