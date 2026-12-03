@@ -17,12 +17,40 @@ GRAPHQL_LEVELS = {
     "FOURTH_QUARTILE": 4,
 }
 
-GRAPHQL_QUERY = """
+GRAPHQL_VIEWER_QUERY = """
+query {
+  viewer {
+    login
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        months {
+          name
+          totalWeeks
+        }
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+            contributionLevel
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+GRAPHQL_USER_QUERY = """
 query($login: String!) {
   user(login: $login) {
     contributionsCollection {
       contributionCalendar {
         totalContributions
+        months {
+          name
+          totalWeeks
+        }
         weeks {
           contributionDays {
             date
@@ -37,11 +65,29 @@ query($login: String!) {
 """
 
 
-def _fetch_via_graphql(token: str) -> tuple[int, list[dict]]:
-    """Fetch full contribution calendar (including private if authorized) via GraphQL."""
+def _parse_graphql_calendar(calendar: dict) -> tuple[int, list[dict], list[dict]]:
+    """Extract total, days, and month week-spans from GraphQL contributionCalendar."""
+    days = [
+        {
+            "date": day["date"],
+            "level": GRAPHQL_LEVELS.get(day["contributionLevel"], 0),
+            "count": int(day["contributionCount"]),
+        }
+        for week in calendar["weeks"]
+        for day in week["contributionDays"]
+    ]
+    months = [
+        {"name": m["name"][:3], "weeks": int(m["totalWeeks"])}
+        for m in calendar.get("months", [])
+    ]
+    return int(calendar["totalContributions"]), days, months
+
+
+def _post_graphql(token: str, query: str, variables: dict | None = None) -> dict:
+    """Execute a GitHub GraphQL request and validate errors."""
     resp = requests.post(
         "https://api.github.com/graphql",
-        json={"query": GRAPHQL_QUERY, "variables": {"login": USERNAME}},
+        json={"query": query, "variables": variables or {}},
         headers={
             "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
@@ -53,22 +99,20 @@ def _fetch_via_graphql(token: str) -> tuple[int, list[dict]]:
     payload = resp.json()
     if payload.get("errors"):
         raise RuntimeError(f"GraphQL error: {payload['errors']}")
-
-    calendar = payload["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    days = []
-    for week in calendar["weeks"]:
-        for day in week["contributionDays"]:
-            days.append(
-                {
-                    "date": day["date"],
-                    "level": GRAPHQL_LEVELS.get(day["contributionLevel"], 0),
-                    "count": int(day["contributionCount"]),
-                }
-            )
-    return int(calendar["totalContributions"]), days
+    return payload["data"]
 
 
-def _fetch_via_scrape() -> tuple[int, list[dict]]:
+def _fetch_via_graphql(token: str) -> tuple[int, list[dict], list[dict]]:
+    """Fetch full contribution calendar via GraphQL, preferring viewer for own private data."""
+    viewer = _post_graphql(token, GRAPHQL_VIEWER_QUERY)["viewer"]
+    if viewer and viewer.get("login", "").lower() == USERNAME.lower():
+        return _parse_graphql_calendar(viewer["contributionsCollection"]["contributionCalendar"])
+
+    user = _post_graphql(token, GRAPHQL_USER_QUERY, {"login": USERNAME})["user"]
+    return _parse_graphql_calendar(user["contributionsCollection"]["contributionCalendar"])
+
+
+def _fetch_via_scrape() -> tuple[int, list[dict], list[dict]]:
     """Fetch public contribution calendar HTML from GitHub profile endpoint."""
     url = f"https://github.com/users/{USERNAME}/contributions"
     resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
@@ -81,6 +125,14 @@ def _fetch_via_scrape() -> tuple[int, list[dict]]:
         m = re.search(r"([\d,]+)", total_text.get_text())
         if m:
             total_count = int(m.group(1).replace(",", ""))
+
+    months: list[dict] = []
+    for td in soup.select("table.ContributionCalendar-grid thead td.ContributionCalendar-label"):
+        visible = td.find("span", attrs={"aria-hidden": "true"})
+        label = (visible.get_text(strip=True) if visible else td.get_text(strip=True))[:3]
+        colspan = int(td.get("colspan") or 0)
+        if label and colspan > 0:
+            months.append({"name": label, "weeks": colspan})
 
     # Index tooltips once in O(N) instead of scanning DOM per day cell
     tooltips = {
@@ -103,7 +155,7 @@ def _fetch_via_scrape() -> tuple[int, list[dict]]:
                 count = int(m.group(1))
         days.append({"date": date_str, "level": level, "count": count})
 
-    return total_count, days
+    return total_count, days, months
 
 
 def _compute_streaks(days: list[dict], today_str: str) -> tuple[int, int]:
@@ -141,17 +193,18 @@ def fetch_contributions(output_path: str | Path = ROOT / "data" / "contributions
 
     total_count = 0
     days: list[dict] = []
+    months: list[dict] = []
     source = "public-scrape"
 
     if token:
         try:
-            total_count, days = _fetch_via_graphql(token)
+            total_count, days, months = _fetch_via_graphql(token)
             source = "graphql"
         except Exception as exc:
             print(f"GraphQL fetch failed ({exc}); falling back to public contributions page...")
 
     if not days:
-        total_count, days = _fetch_via_scrape()
+        total_count, days, months = _fetch_via_scrape()
         source = "public-scrape"
 
     days.sort(key=lambda d: d["date"])
@@ -172,6 +225,7 @@ def fetch_contributions(output_path: str | Path = ROOT / "data" / "contributions
                 and prev.get("total") == total_count
                 and prev.get("current_streak") == current_streak
                 and prev.get("longest_streak") == longest_streak
+                and prev.get("months") == months
                 and prev.get("days") == days
             ):
                 print(
@@ -187,6 +241,7 @@ def fetch_contributions(output_path: str | Path = ROOT / "data" / "contributions
         "total": total_count,
         "current_streak": current_streak,
         "longest_streak": longest_streak,
+        "months": months,
         "days": days,
     }
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

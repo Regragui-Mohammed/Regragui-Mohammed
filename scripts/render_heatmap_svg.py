@@ -24,16 +24,29 @@ def _group_weeks(days: list[dict]) -> list[list[tuple[int, datetime, dict]]]:
     return weeks[-53:]
 
 
-def _month_labels(weeks: list[list[tuple[int, datetime, dict]]]) -> list[tuple[int, str]]:
-    """Compute non-overlapping month labels aligned with week columns."""
-    labels: list[tuple[int, str]] = []
+def _month_labels(
+    weeks: list[list[tuple[int, datetime, dict]]],
+    months: list[dict] | None = None,
+) -> list[tuple[int, str]]:
+    """Compute month labels aligned with GitHub's exact week spans when available."""
+    if months:
+        labels: list[tuple[int, str]] = []
+        col = 0
+        for m in months:
+            span = int(m.get("weeks", 0))
+            if span >= 2 and col < len(weeks) - 1:
+                labels.append((col, m["name"][:3]))
+            col += span
+        if labels:
+            return labels
+
+    labels = []
     last_month: tuple[int, int] | None = None
     last_col = -99
 
     for col_idx, week in enumerate(weeks):
         if col_idx >= len(weeks) - 1:
             continue
-        # Prefer a day in the week that is the 1st of a month, otherwise week's first day
         month_dt = next((dt for _, dt, _ in week if dt.day == 1), week[0][1])
         ym = (month_dt.year, month_dt.month)
         if ym != last_month and (col_idx - last_col >= 2):
@@ -82,7 +95,7 @@ def render_heatmap(
         f'  <text class="t" x="836" y="24" text-anchor="end" font-size="11.5" fill="#8b949e">streak: {streak}d · best: {longest}d</text>',
     ])
 
-    for col_idx, label in _month_labels(weeks):
+    for col_idx, label in _month_labels(weeks, data.get("months")):
         x = start_x + col_idx * step
         lines.append(f'  <text class="t" x="{x:.1f}" y="44" font-size="10.5" fill="#8b949e">{label}</text>')
 
