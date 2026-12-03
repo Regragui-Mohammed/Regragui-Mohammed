@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GROUPS = [
     (
         "languages",
-        0.10,
+        0.05,
         [
             [
                 ("Python", "3776AB", "python", "white"),
@@ -26,7 +26,7 @@ GROUPS = [
     ),
     (
         "ai",
-        0.20,
+        0.12,
         [
             [
                 ("PyTorch", "EE4C2C", "pytorch", "white"),
@@ -35,9 +35,9 @@ GROUPS = [
                 ("TF--IDF", "0F766E", "python", "white"),
                 ("Ollama_(LLaMA_3.2)", "111827", "ollama", "white"),
                 ("Claude_API", "D97757", "claude", "white"),
-                ("SMOTE", "6D28D9", "scikitlearn", "white"),
             ],
             [
+                ("SMOTE", "6D28D9", "scikitlearn", "white"),
                 ("Pandas", "150458", "pandas", "white"),
                 ("NumPy", "013243", "numpy", "white"),
                 ("Matplotlib", "11557C", "python", "white"),
@@ -49,7 +49,7 @@ GROUPS = [
     ),
     (
         "web",
-        0.30,
+        0.20,
         [
             [
                 ("FastAPI", "009688", "fastapi", "white"),
@@ -68,7 +68,7 @@ GROUPS = [
     ),
     (
         "secops",
-        0.40,
+        0.28,
         [
             [
                 ("Linux", "FCC624", "linux", "black"),
@@ -87,7 +87,7 @@ GROUPS = [
     ),
     (
         "infra",
-        0.50,
+        0.36,
         [
             [
                 ("TimescaleDB", "FDB515", "timescale", "black"),
@@ -118,7 +118,6 @@ def _extract_badge(spec: tuple[str, str, str, str]) -> dict:
     width = float(root.attrib["width"])
     height = float(root.attrib["height"])
 
-    # Extract background fill, text fill, text x, textLength, and label
     rects = root.findall(".//{http://www.w3.org/2000/svg}rect")
     bg_fill = rects[0].attrib.get("fill", f"#{color}") if rects else f"#{color}"
 
@@ -129,7 +128,6 @@ def _extract_badge(spec: tuple[str, str, str, str]) -> dict:
     text_len = float(text_el.attrib.get("textLength", 0))
     display_text = text_el.text or label
 
-    # Decode base64 inline SVG icon into pure SVG <path> elements
     icon_paths: list[str] = []
     icon_fill = "#fff" if logo_color == "white" else ("#000" if logo_color == "black" else f"#{logo_color}")
     icon_vb = (0.0, 0.0, 24.0, 24.0)
@@ -168,18 +166,20 @@ def make_group_svg(
     output_dir: Path,
     static: bool = False,
 ) -> None:
-    """Compose a centered animated SVG containing exact for-the-badge pills with glossy sheen."""
+    """Compose a centered animated SVG containing exact for-the-badge pills with wave lift and sheen."""
     svg_w = 860
     badge_h = 28.0
-    gap_x = 7.0
-    gap_y = 8.0
-    pad_top = 4.0
-    pad_bottom = 6.0
+    gap_x = 8.0
+    gap_y = 10.0
+    pad_top = 8.0
+    pad_bottom = 8.0
 
     placed_rows: list[list[tuple[float, float, dict]]] = []
     cur_y = pad_top
     for row in rows:
         row_w = sum(b["width"] for b in row) + gap_x * max(0, len(row) - 1)
+        if row_w > svg_w - 16:
+            raise ValueError(f"Row in '{slug}' is {row_w:.1f}px wide, exceeding safe {svg_w - 16}px")
         cur_x = (svg_w - row_w) / 2.0
         placed_row = []
         for b in row:
@@ -195,11 +195,11 @@ def make_group_svg(
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{svg_w}" height="{svg_h}" viewBox="0 0 {svg_w} {svg_h}">',
         "  <defs>",
-        f'    <linearGradient id="{sheen_id}" x1="-25%" y1="0%" x2="0%" y2="12%">',
+        f'    <linearGradient id="{sheen_id}" x1="-25%" y1="0%" x2="0%" y2="15%">',
         '      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>',
-        '      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.24"/>',
+        '      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.28"/>',
         '      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>',
-        "" if static else f'      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="2.3 0" dur="3.8s" begin="{base_delay + 0.6:.2f}s" repeatCount="indefinite"/>',
+        "" if static else f'      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="2.3 0" dur="3.6s" begin="{base_delay + 0.5:.2f}s" repeatCount="indefinite"/>',
         "    </linearGradient>",
         f'    <clipPath id="{clip_id}">',
     ]
@@ -214,9 +214,11 @@ def make_group_svg(
     ])
     if not static:
         lines.extend([
-            "    @keyframes popB { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0); } }",
+            "    @keyframes popB { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }",
+            "    @keyframes dockWave { 0%, 72%, 100% { transform: translateY(0) scale(1); } 84% { transform: translateY(-3.5px) scale(1.045); } 94% { transform: translateY(0.5px) scale(0.995); } }",
             "    .b { opacity: 0; animation: popB 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }",
-            "    @media (prefers-reduced-motion: reduce) { .b { opacity: 1 !important; animation: none !important; } }",
+            "    .bw { transform-box: fill-box; transform-origin: center; animation: dockWave 4.4s ease-in-out infinite; }",
+            "    @media (prefers-reduced-motion: reduce) { .b, .bw { opacity: 1 !important; animation: none !important; transform: none !important; } }",
         ])
     lines.append("  </style>")
 
@@ -224,25 +226,29 @@ def make_group_svg(
     for placed_row in placed_rows:
         for bx, by, b in placed_row:
             bw = b["width"]
-            delay = base_delay + idx * 0.045
-            cls_attr = "" if static else f' class="b" style="animation-delay:{delay:.3f}s"'
+            pop_delay = base_delay + idx * 0.045
+            wave_delay = base_delay + 0.6 + idx * 0.16
+            pop_attr = "" if static else f' class="b" style="animation-delay:{pop_delay:.3f}s"'
+            wave_attr = "" if static else f' class="bw" style="animation-delay:{wave_delay:.3f}s"'
             lines.append(f'  <g transform="translate({bx:.1f}, {by:.1f})">')
-            lines.append(f'    <g{cls_attr}>')
-            lines.append(f'      <rect width="{bw:.1f}" height="{badge_h:.0f}" rx="2" fill="{b["bg_fill"]}" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.8"/>')
+            lines.append(f'    <g{pop_attr}>')
+            lines.append(f'      <g{wave_attr}>')
+            lines.append(f'        <rect width="{bw:.1f}" height="{badge_h:.0f}" rx="2" fill="{b["bg_fill"]}" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.8"/>')
             if b["icon_paths"]:
                 vx, vy, vw, vh = b["icon_vb"]
                 scale = 14.0 / max(vw, vh)
                 tx = 9.0 - vx * scale
                 ty = 7.0 - vy * scale
-                lines.append(f'      <g transform="translate({tx:.3f}, {ty:.3f}) scale({scale:.5f})" fill="{b["icon_fill"]}">')
+                lines.append(f'        <g transform="translate({tx:.3f}, {ty:.3f}) scale({scale:.5f})" fill="{b["icon_fill"]}">')
                 for p in b["icon_paths"]:
-                    lines.append(f"        {p}")
-                lines.append("      </g>")
+                    lines.append(f"          {p}")
+                lines.append("        </g>")
             tx_pos = b["text_x"] / 10.0
             tlen = b["text_len"] / 10.0
             lines.append(
-                f'      <text class="lbl" x="{tx_pos:.2f}" y="17.5" textLength="{tlen:.2f}" font-size="10" fill="{b["text_fill"]}">{html.escape(b["display_text"])}</text>'
+                f'        <text class="lbl" x="{tx_pos:.2f}" y="17.5" textLength="{tlen:.2f}" font-size="10" fill="{b["text_fill"]}">{html.escape(b["display_text"])}</text>'
             )
+            lines.append("      </g>")
             lines.append("    </g>")
             lines.append("  </g>")
             idx += 1
