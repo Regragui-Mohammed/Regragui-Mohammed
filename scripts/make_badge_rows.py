@@ -124,7 +124,7 @@ def _extract_badge(spec: tuple[str, str, str, str]) -> dict:
 
     text_el = root.find(".//{http://www.w3.org/2000/svg}text")
     text_group = root.findall(".//{http://www.w3.org/2000/svg}g")[1]
-    text_fill = text_group.attrib.get("fill", "#fff")
+    text_fill = text_el.attrib.get("fill") or text_group.attrib.get("fill", "#fff")
     text_x = float(text_el.attrib.get("x", width * 5))
     text_len = float(text_el.attrib.get("textLength", 0))
     display_text = text_el.text or label
