@@ -1,7 +1,7 @@
 {
   "username": "Regragui-Mohammed",
-  "updated_at": "2026-12-03T08:34:59.810077+00:00",
-  "total": 139,
+  "updated_at": "2026-12-03T08:38:21.631968+00:00",
+  "total": 142,
   "current_streak": 2,
   "longest_streak": 7,
   "months": [
@@ -342,7 +342,7 @@
     },
     {
       "date": "2026-01-26",
-      "level": 4,
+      "level": 3,
       "count": 9
     },
     {
@@ -367,7 +367,7 @@
     },
     {
       "date": "2026-01-31",
-      "level": 3,
+      "level": 2,
       "count": 6
     },
     {
@@ -1122,7 +1122,7 @@
     },
     {
       "date": "2026-07-01",
-      "level": 2,
+      "level": 1,
       "count": 3
     },
     {
@@ -1898,7 +1898,7 @@
     {
       "date": "2026-12-03",
       "level": 4,
-      "count": 10
+      "count": 13
     }
   ]
 }
