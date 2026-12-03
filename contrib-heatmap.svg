@@ -4,8 +4,8 @@
     .box { opacity: 0; animation: pop 0.35s ease-out forwards; }
   </style>
   <rect width="100%" height="100%" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-  <text x="32" y="21" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#c9d1d9">129 contributions in the last year</text>
-  <text x="828" y="21" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">streak: 1d · best: 7d</text>
+  <text x="32" y="21" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#c9d1d9">130 contributions in the last year</text>
+  <text x="828" y="21" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">streak: 2d · best: 7d</text>
   <rect class="box" x="32.0" y="34.0" width="12" height="12" rx="2.5" fill="#161b22" style="animation-delay: 0.000s"/>
   <rect class="box" x="32.0" y="49.2" width="12" height="12" rx="2.5" fill="#161b22" style="animation-delay: 0.015s"/>
   <rect class="box" x="32.0" y="64.4" width="12" height="12" rx="2.5" fill="#161b22" style="animation-delay: 0.030s"/>
@@ -374,7 +374,7 @@
   <rect class="box" x="822.4" y="49.2" width="12" height="12" rx="2.5" fill="#161b22" style="animation-delay: 0.795s"/>
   <rect class="box" x="822.4" y="64.4" width="12" height="12" rx="2.5" fill="#161b22" style="animation-delay: 0.810s"/>
   <rect class="box" x="822.4" y="79.6" width="12" height="12" rx="2.5" fill="#0e4429" style="animation-delay: 0.825s"/>
-  <rect class="box" x="822.4" y="94.8" width="12" height="12" rx="2.5" fill="#161b22" style="animation-delay: 0.840s"/>
+  <rect class="box" x="822.4" y="94.8" width="12" height="12" rx="2.5" fill="#0e4429" style="animation-delay: 0.840s"/>
   <text x="32" y="158" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8b949e">@Regragui-Mohammed · auto-synced daily</text>
   <text x="707" y="158" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8b949e">Less</text>
   <rect x="715" y="148" width="11" height="11" rx="2" fill="#161b22"/>
