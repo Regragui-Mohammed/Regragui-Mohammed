@@ -1,11 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="284" height="36" viewBox="0 0 284 36">
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="38" viewBox="0 0 318 38">
+  <defs>
+    <linearGradient id="border-c3" x1="-40%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#30363d"/>
+      <stop offset="45%" stop-color="#39d353"/>
+      <stop offset="65%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#30363d"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="2.5 0" dur="4.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <clipPath id="type-c3">
+      <rect x="0" y="0" width="0" height="38">
+        <animate attributeName="width" from="0" to="318" dur="0.55s" begin="0.05s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
   <style>
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .cur { animation: blink 1.1s step-end infinite; }
-    @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+    @keyframes livePulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    .cur { animation: blink 1.05s step-end infinite; }
+    .live { animation: livePulse 2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .cur, .live { animation: none; opacity: 1; } }
   </style>
-  <rect x="0.5" y="0.5" width="283" height="35" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-  <text x="142.0" y="22.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">
+  <rect x="0.5" y="0.5" width="317" height="37" rx="10" fill="#0d1117" stroke="url(#border-c3)" stroke-width="1.2"/>
+  <circle class="live" cx="16" cy="19" r="3" fill="#39d353"/>
+  <text x="163.0" y="23.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" clip-path="url(#type-c3)">
     <tspan fill="#39d353">regragui@github</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#8b949e"> $ </tspan><tspan fill="#e6edf3">./skills.sh </tspan><tspan class="cur" fill="#39d353">&#x258C;</tspan>
   </text>
 </svg>

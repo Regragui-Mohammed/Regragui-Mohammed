@@ -34,7 +34,7 @@ def build_info_card(
     offset_x: int = 0,
     static: bool | None = None,
 ) -> list[str]:
-    """Build reusable SVG <g> layers for the neofetch terminal info card."""
+    """Build reusable SVG <g> layers for the animated neofetch terminal info card."""
     if static is None:
         static = os.environ.get("STATIC") == "1"
 
@@ -47,9 +47,11 @@ def build_info_card(
         '    <circle cx="54" cy="18" r="5" fill="#27c93f"/>',
         f'    <text x="{w / 2:.0f}" y="22" text-anchor="middle" font-family="{font}" font-size="11.5" fill="#8b949e">regragui@github — zsh</text>',
         f'    <line x1="0" y1="36" x2="{w}" y2="36" stroke="#21262d" stroke-width="1"/>',
-        f'    <text x="22" y="64" font-family="{font}" font-size="13" font-weight="bold" fill="#39d353">regragui@github</text>',
-        f'    <line x1="22" y1="75" x2="{w - 22}" y2="75" stroke="#21262d" stroke-width="1"/>',
+        f'    <text x="22" y="64" font-family="{font}" font-size="13" font-weight="bold" fill="#39d353">regragui@github'
+        + ("" if static else ' <tspan class="cur" fill="#39d353">&#x258C;</tspan>')
+        + "</text>",
     ]
+    lines.append(f'    <line x1="22" y1="75" x2="{w - 22}" y2="75" stroke="#21262d" stroke-width="1"/>')
 
     start_y = 102
     step_y = 26
@@ -72,7 +74,8 @@ def build_info_card(
     py = start_y + len(ROWS) * step_y + 6
     lines.append("    <g>")
     for idx, col in enumerate(PALETTE_COLORS):
-        lines.append(f'      <rect x="{22 + idx * 26}" y="{py}" width="26" height="14" fill="{col}"/>')
+        cls = "" if static else f' class="sw" style="animation-delay:{idx * 0.18:.2f}s"'
+        lines.append(f'      <rect{cls} x="{22 + idx * 26}" y="{py}" width="26" height="14" fill="{col}"/>')
     lines.append("    </g>")
     lines.append("  </g>")
     return lines

@@ -44,7 +44,7 @@ def build_ascii_card(
     offset_x: int = 0,
     static: bool | None = None,
 ) -> tuple[list[str], list[str]]:
-    """Build reusable SVG <defs> and <g> layers for the ASCII portrait card."""
+    """Build reusable SVG <defs> and <g> layers for the animated ASCII portrait card."""
     if static is None:
         static = os.environ.get("STATIC") == "1"
 
@@ -54,6 +54,14 @@ def build_ascii_card(
 
     defs: list[str] = []
     if not static:
+        defs.extend([
+            '    <linearGradient id="ascii-scan" x1="0%" y1="0%" x2="0%" y2="100%">',
+            '      <stop offset="0%" stop-color="#39d353" stop-opacity="0"/>',
+            '      <stop offset="50%" stop-color="#39d353" stop-opacity="0.16"/>',
+            '      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>',
+            "    </linearGradient>",
+            f'    <clipPath id="ascii-body-clip"><rect x="1" y="37" width="{w - 2}" height="{h - 38}" rx="9"/></clipPath>',
+        ])
         for r in range(rows):
             begin = f"{r * 0.020:.3f}s"
             clip_y = top_y + r * line_h + 1.0
@@ -71,6 +79,7 @@ def build_ascii_card(
         '    <circle cx="36" cy="18" r="5" fill="#ffbd2e"/>',
         '    <circle cx="54" cy="18" r="5" fill="#27c93f"/>',
         f'    <text x="{w / 2:.0f}" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">portrait.txt</text>',
+        f'    <circle class="{"live" if not static else ""}" cx="{w - 18}" cy="18" r="3" fill="#39d353"/>',
         f'    <line x1="0" y1="36" x2="{w}" y2="36" stroke="#21262d" stroke-width="1"/>',
         '    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.1" fill="#d0d7de" text-anchor="middle">',
     ]
@@ -80,11 +89,9 @@ def build_ascii_card(
         row_chars = []
         for c in range(cols):
             if alp_grid[r, c] < 0.25:
-                # NBSP prevents SVG text-anchor="middle" from stripping outer padding
                 row_chars.append("\u00a0")
             else:
                 brightness = float(lum_grid[r, c]) ** 0.78
-                # Floor foreground at ':' (idx 2) so dark suit shoulders stay solid against #0d1117
                 idx = 2 + int(brightness * (len(RAMP) - 3))
                 row_chars.append(RAMP[max(2, min(len(RAMP) - 1, idx))])
         y = top_y + (r + 1) * line_h
@@ -93,7 +100,14 @@ def build_ascii_card(
             f'      <text x="{cx:.1f}" y="{y:.1f}"{clip_attr}>{html.escape("".join(row_chars))}</text>'
         )
 
-    body.extend(["    </g>", "  </g>"])
+    body.append("    </g>")
+    if not static:
+        body.append(
+            f'    <rect x="1" y="10" width="{w - 2}" height="32" fill="url(#ascii-scan)" clip-path="url(#ascii-body-clip)">'
+            f'<animate attributeName="y" from="10" to="{h}" dur="4.8s" begin="0.9s" repeatCount="indefinite"/>'
+            "</rect>"
+        )
+    body.append("  </g>")
     return defs, body
 
 

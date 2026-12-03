@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380">
   <defs>
+    <linearGradient id="ascii-scan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39d353" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#39d353" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ascii-body-clip"><rect x="1" y="37" width="362" height="342" rx="9"/></clipPath>
     <clipPath id="ascii-clip-0"><rect x="0" y="51.0" width="0" height="10.5"><animate attributeName="width" from="0" to="364" dur="0.18s" begin="0.000s" fill="freeze"/></rect></clipPath>
     <clipPath id="ascii-clip-1"><rect x="0" y="59.0" width="0" height="10.5"><animate attributeName="width" from="0" to="364" dur="0.18s" begin="0.020s" fill="freeze"/></rect></clipPath>
     <clipPath id="ascii-clip-2"><rect x="0" y="67.0" width="0" height="10.5"><animate attributeName="width" from="0" to="364" dur="0.18s" begin="0.040s" fill="freeze"/></rect></clipPath>
@@ -40,12 +46,22 @@
     <clipPath id="ascii-clip-37"><rect x="0" y="347.0" width="0" height="10.5"><animate attributeName="width" from="0" to="364" dur="0.18s" begin="0.740s" fill="freeze"/></rect></clipPath>
     <clipPath id="ascii-clip-38"><rect x="0" y="355.0" width="0" height="10.5"><animate attributeName="width" from="0" to="364" dur="0.18s" begin="0.760s" fill="freeze"/></rect></clipPath>
   </defs>
+  <style>
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes livePulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @keyframes swatch { 0%, 100% { opacity: 0.82; } 50% { opacity: 1; } }
+    .cur { animation: blink 1.05s step-end infinite; }
+    .live { animation: livePulse 2s ease-in-out infinite; }
+    .sw { animation: swatch 2.6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .cur, .live, .sw { animation: none !important; opacity: 1 !important; } }
+  </style>
   <g transform="translate(0, 0)">
     <rect width="364" height="380" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
     <circle cx="18" cy="18" r="5" fill="#ff5f56"/>
     <circle cx="36" cy="18" r="5" fill="#ffbd2e"/>
     <circle cx="54" cy="18" r="5" fill="#27c93f"/>
     <text x="182" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">portrait.txt</text>
+    <circle class="live" cx="346" cy="18" r="3" fill="#39d353"/>
     <line x1="0" y1="36" x2="364" y2="36" stroke="#21262d" stroke-width="1"/>
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.1" fill="#d0d7de" text-anchor="middle">
       <text x="182.0" y="58.0" clip-path="url(#ascii-clip-0)">                                                                                  </text>
@@ -88,6 +104,7 @@
       <text x="182.0" y="354.0" clip-path="url(#ascii-clip-37)">**+:++++++=========++++++==+:=o#%%%%%##o+o%@%#%%oc##--:::=+++*=:=+++++=---===-:=*:</text>
       <text x="182.0" y="362.0" clip-path="url(#ascii-clip-38)">+++:=+++++========+=++++++=+-:c#%%%%oo#oo%%%%%@#cc%*--::-=++++:=++++==--:----::*=:</text>
     </g>
+    <rect x="1" y="10" width="362" height="32" fill="url(#ascii-scan)" clip-path="url(#ascii-body-clip)"><animate attributeName="y" from="10" to="380" dur="4.8s" begin="0.9s" repeatCount="indefinite"/></rect>
   </g>
   <g transform="translate(378, 0)">
     <rect width="482" height="380" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
@@ -96,7 +113,7 @@
     <circle cx="54" cy="18" r="5" fill="#27c93f"/>
     <text x="241" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">regragui@github — zsh</text>
     <line x1="0" y1="36" x2="482" y2="36" stroke="#21262d" stroke-width="1"/>
-    <text x="22" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#39d353">regragui@github</text>
+    <text x="22" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#39d353">regragui@github <tspan class="cur" fill="#39d353">&#x258C;</tspan></text>
     <line x1="22" y1="75" x2="460" y2="75" stroke="#21262d" stroke-width="1"/>
     <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.08s" fill="freeze"/><text x="22" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" fill="#58a6ff">OS:</text><text x="82" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c9d1d9">Linux (systemd, nftables, POSIX ACLs) / Windows</text></g>
     <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.16s" fill="freeze"/><text x="22" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" fill="#58a6ff">Host:</text><text x="82" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c9d1d9">ENSIASD — AI &amp; Big Data Engineering (CPGE MP)</text></g>
@@ -108,14 +125,14 @@
     <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.64s" fill="freeze"/><text x="22" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" fill="#58a6ff">Wins:</text><text x="82" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c9d1d9">98.52% Ticket NLP | 95.0% Churn AUC | Zero-Trust</text></g>
     <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.72s" fill="freeze"/><text x="22" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" fill="#58a6ff">Langs:</text><text x="82" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#c9d1d9">Arabic (Native), French (Fluent), English, German</text></g>
     <g>
-      <rect x="22" y="342" width="26" height="14" fill="#161b22"/>
-      <rect x="48" y="342" width="26" height="14" fill="#ff5f56"/>
-      <rect x="74" y="342" width="26" height="14" fill="#39d353"/>
-      <rect x="100" y="342" width="26" height="14" fill="#ffbd2e"/>
-      <rect x="126" y="342" width="26" height="14" fill="#58a6ff"/>
-      <rect x="152" y="342" width="26" height="14" fill="#bc8cff"/>
-      <rect x="178" y="342" width="26" height="14" fill="#39c5cf"/>
-      <rect x="204" y="342" width="26" height="14" fill="#c9d1d9"/>
+      <rect class="sw" style="animation-delay:0.00s" x="22" y="342" width="26" height="14" fill="#161b22"/>
+      <rect class="sw" style="animation-delay:0.18s" x="48" y="342" width="26" height="14" fill="#ff5f56"/>
+      <rect class="sw" style="animation-delay:0.36s" x="74" y="342" width="26" height="14" fill="#39d353"/>
+      <rect class="sw" style="animation-delay:0.54s" x="100" y="342" width="26" height="14" fill="#ffbd2e"/>
+      <rect class="sw" style="animation-delay:0.72s" x="126" y="342" width="26" height="14" fill="#58a6ff"/>
+      <rect class="sw" style="animation-delay:0.90s" x="152" y="342" width="26" height="14" fill="#bc8cff"/>
+      <rect class="sw" style="animation-delay:1.08s" x="178" y="342" width="26" height="14" fill="#39c5cf"/>
+      <rect class="sw" style="animation-delay:1.26s" x="204" y="342" width="26" height="14" fill="#c9d1d9"/>
     </g>
   </g>
 </svg>

@@ -60,7 +60,7 @@ def render_heatmap(
     input_path: str | Path = ROOT / "data" / "contributions.json",
     output_path: str | Path = ROOT / "contrib-heatmap.svg",
 ) -> None:
-    """Render compact animated SVG contribution heatmap matching GitHub dark terminal theme."""
+    """Render compact animated SVG contribution heatmap with live shimmer accents."""
     static = os.environ.get("STATIC") == "1"
     data = json.loads(Path(input_path).read_text(encoding="utf-8"))
 
@@ -78,19 +78,36 @@ def render_heatmap(
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+        "  <defs>",
+        '    <linearGradient id="hm-sheen" x1="-30%" y1="0%" x2="0%" y2="0%">',
+        '      <stop offset="0%" stop-color="#30363d"/>',
+        '      <stop offset="50%" stop-color="#39d353"/>',
+        '      <stop offset="100%" stop-color="#30363d"/>',
+    ]
+    if not static:
+        lines.append(
+            '      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="2.5 0" dur="5.5s" repeatCount="indefinite"/>'
+        )
+    lines.extend([
+        "    </linearGradient>",
+        "  </defs>",
         "  <style>",
         "    .t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }",
         "    .l1 { fill: #0e4429; } .l2 { fill: #006d32; } .l3 { fill: #26a641; } .l4 { fill: #39d353; }",
-    ]
+    ])
     if not static:
         lines.extend([
             "    @keyframes pop { 0% { opacity: 0; transform: translateY(-3px); } 100% { opacity: 1; transform: translateY(0); } }",
+            "    @keyframes glow4 { 0%, 100% { fill: #39d353; } 50% { fill: #69f07f; } }",
+            "    @keyframes live { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }",
             "    .c { opacity: 0; animation: pop 0.32s ease-out forwards; }",
-            "    @media (prefers-reduced-motion: reduce) { .c { opacity: 1 !important; animation: none !important; } }",
+            "    .l4 { animation: glow4 2.8s ease-in-out infinite; }",
+            "    .live { animation: live 2s ease-in-out infinite; }",
+            "    @media (prefers-reduced-motion: reduce) { .c, .l4, .live { opacity: 1 !important; animation: none !important; } }",
         ])
     lines.extend([
         "  </style>",
-        f'  <rect width="{w}" height="{h}" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
+        f'  <rect width="{w}" height="{h}" rx="10" fill="#0d1117" stroke="url(#hm-sheen)" stroke-width="1"/>',
         f'  <text class="t" x="24" y="24" font-size="12" fill="#c9d1d9">{total:,} contributions in the last year</text>',
         f'  <text class="t" x="836" y="24" text-anchor="end" font-size="11.5" fill="#8b949e">streak: {streak}d · best: {longest}d</text>',
     ])
@@ -119,8 +136,10 @@ def render_heatmap(
     lines.append("  </g>")
 
     fy = 175
+    live_cls = "" if static else ' class="live"'
+    lines.append(f'  <circle{live_cls} cx="27.5" cy="{fy - 3.5}" r="3" fill="#39d353"/>')
     lines.append(
-        f'  <text class="t" x="24" y="{fy}" font-size="11" fill="#8b949e">@{username} · auto-synced daily</text>'
+        f'  <text class="t" x="36" y="{fy}" font-size="11" fill="#8b949e">@{username} · auto-synced daily</text>'
     )
     lx = 735.0
     lines.append(f'  <text class="t" x="{lx - 7:.0f}" y="{fy}" text-anchor="end" font-size="11" fill="#8b949e">Less</text>')
