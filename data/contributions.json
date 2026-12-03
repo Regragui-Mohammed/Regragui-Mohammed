@@ -1,12 +1,7 @@
 {
   "username": "Regragui-Mohammed",
-<<<<<<< HEAD
-  "updated_at": "2026-12-03T01:38:52.105351+00:00",
-  "total": 131,
-=======
-  "updated_at": "2026-12-03T00:11:57.956727+00:00",
-  "total": 130,
->>>>>>> d6619c9e0451187fcdd3501b4db70dd24fd43aa4
+  "updated_at": "2026-12-03T01:42:05.937819+00:00",
+  "total": 134,
   "current_streak": 2,
   "longest_streak": 7,
   "days": [
@@ -1852,12 +1847,8 @@
     },
     {
       "date": "2026-12-03",
-      "level": 1,
-<<<<<<< HEAD
-      "count": 2
-=======
-      "count": 1
->>>>>>> d6619c9e0451187fcdd3501b4db70dd24fd43aa4
+      "level": 2,
+      "count": 5
     }
   ]
 }
