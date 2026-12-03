@@ -1,56 +1,113 @@
 import html
+import os
+from pathlib import Path
 import numpy as np
 from PIL import Image
 
-RAMP = " .`:-=+*cs#%@"
+ROOT = Path(__file__).resolve().parent.parent
 
-def make_ascii_svg(input_path="data/source-prepped.png", output_path="ascii-portrait.svg", cols=84, rows=46):
-    img = Image.open(input_path).convert("L")
-    img = img.resize((cols, rows), Image.Resampling.LANCZOS)
-    pixels = np.array(img, dtype=np.float32) / 255.0
+# Ordered from dimmest to brightest visual density on a dark (#0d1117) background
+RAMP = " .'`:-=+*co#%@"
 
-    svg_w, svg_h = 370, 380
-    char_w = 4.15
-    line_h = 7.7
-    pad_x, pad_y = 10.7, 13.0
 
-    lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{svg_w}" height="{svg_h}" viewBox="0 0 {svg_w} {svg_h}">',
-        f'  <rect width="100%" height="100%" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
-        '  <defs>'
+def _load_portrait_grid(input_path: Path, cols: int, rows: int) -> tuple[np.ndarray, np.ndarray]:
+    """Load prepped portrait and return normalized luminance and alpha grids."""
+    img = Image.open(input_path)
+    if "A" in img.getbands():
+        la = img.convert("LA").resize((cols, rows), Image.Resampling.LANCZOS)
+        arr = np.array(la, dtype=np.float32) / 255.0
+        lum, alpha = arr[:, :, 0], arr[:, :, 1]
+    else:
+        gray = img.convert("L").resize((cols, rows), Image.Resampling.LANCZOS)
+        lum = np.array(gray, dtype=np.float32) / 255.0
+        alpha = np.where(lum > 0.96, 0.0, 1.0).astype(np.float32)
+
+    fg_mask = alpha >= 0.25
+    if np.any(fg_mask):
+        lo, hi = np.percentile(lum[fg_mask], (4, 97))
+        if hi > lo:
+            lum = np.clip((lum - lo) / (hi - lo), 0.0, 1.0)
+    return lum, alpha
+
+
+def build_ascii_card(
+    input_path: str | Path = ROOT / "data" / "source-prepped.png",
+    w: int = 364,
+    h: int = 380,
+    cols: int = 80,
+    rows: int = 41,
+    offset_x: int = 0,
+    static: bool | None = None,
+) -> tuple[list[str], list[str]]:
+    """Build reusable SVG <defs> and <g> layers for the ASCII portrait card."""
+    if static is None:
+        static = os.environ.get("STATIC") == "1"
+
+    lum_grid, alp_grid = _load_portrait_grid(Path(input_path), cols, rows)
+    top_y = 46.0
+    line_h = 7.8
+
+    defs: list[str] = []
+    if not static:
+        for r in range(rows):
+            begin = f"{r * 0.020:.3f}s"
+            clip_y = top_y + r * line_h + 1.0
+            defs.append(
+                f'    <clipPath id="ascii-clip-{r}">'
+                f'<rect x="0" y="{clip_y:.1f}" width="0" height="{line_h + 2.5:.1f}">'
+                f'<animate attributeName="width" from="0" to="{w}" dur="0.18s" begin="{begin}" fill="freeze"/>'
+                f"</rect></clipPath>"
+            )
+
+    body = [
+        f'  <g transform="translate({offset_x}, 0)">',
+        f'    <rect width="{w}" height="{h}" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
+        '    <circle cx="18" cy="18" r="5" fill="#ff5f56"/>',
+        '    <circle cx="36" cy="18" r="5" fill="#ffbd2e"/>',
+        '    <circle cx="54" cy="18" r="5" fill="#27c93f"/>',
+        f'    <text x="{w / 2:.0f}" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">portrait.txt</text>',
+        f'    <line x1="0" y1="36" x2="{w}" y2="36" stroke="#21262d" stroke-width="1"/>',
+        '    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.0" fill="#d0d7de" text-anchor="middle">',
     ]
 
-    for r in range(rows):
-        begin = f"{r * 0.032:.3f}s"
-        lines.append(
-            f'    <clipPath id="clip-{r}">'
-            f'<rect x="{pad_x}" y="{pad_y + r * line_h - 6:.1f}" width="0" height="{line_h + 2:.1f}">'
-            f'<animate attributeName="width" from="0" to="{cols * char_w:.1f}" dur="0.22s" begin="{begin}" fill="freeze"/>'
-            f'</rect></clipPath>'
-        )
-    lines.append('  </defs>')
-    lines.append('  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.9" fill="#c9d1d9" xml:space="preserve">')
-
+    cx = w / 2.0
     for r in range(rows):
         row_chars = []
         for c in range(cols):
-            brightness = pixels[r, c]
-            if brightness > 0.96:
-                row_chars.append(" ")
+            if alp_grid[r, c] < 0.25:
+                # NBSP prevents SVG text-anchor="middle" from stripping outer padding
+                row_chars.append("\u00a0")
             else:
-                darkness = (1.0 - brightness) ** 0.78
-                idx = int(darkness * (len(RAMP) - 1))
+                brightness = float(lum_grid[r, c]) ** 0.78
+                idx = 1 + int(brightness * (len(RAMP) - 2))
                 row_chars.append(RAMP[max(1, min(len(RAMP) - 1, idx))])
-        text_escaped = html.escape("".join(row_chars))
-        y = pad_y + (r + 1) * line_h - 1.5
-        lines.append(f'    <text x="{pad_x}" y="{y:.1f}" clip-path="url(#clip-{r})">{text_escaped}</text>')
+        y = top_y + (r + 1) * line_h
+        clip_attr = "" if static else f' clip-path="url(#ascii-clip-{r})"'
+        body.append(
+            f'      <text x="{cx:.1f}" y="{y:.1f}"{clip_attr}>{html.escape("".join(row_chars))}</text>'
+        )
 
-    lines.append('  </g>')
-    lines.append('</svg>')
+    body.extend(["    </g>", "  </g>"])
+    return defs, body
 
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-    print(f"Generated {output_path} ({svg_w}x{svg_h})")
+
+def make_ascii_svg(
+    input_path: str | Path = ROOT / "data" / "source-prepped.png",
+    output_path: str | Path = ROOT / "ascii-portrait.svg",
+) -> None:
+    """Write standalone ASCII portrait SVG."""
+    w, h = 364, 380
+    defs, body = build_ascii_card(input_path=input_path, w=w, h=h)
+    lines = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">']
+    if defs:
+        lines.extend(["  <defs>", *defs, "  </defs>"])
+    lines.extend(body)
+    lines.append("</svg>")
+
+    out_path = Path(output_path)
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Generated {out_path} ({w}x{h})")
+
 
 if __name__ == "__main__":
     make_ascii_svg()

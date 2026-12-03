@@ -1,69 +1,125 @@
 import json
+import os
 from datetime import datetime
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
 PALETTE = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+WEEKDAY_LABELS = [(1, "Mon"), (3, "Wed"), (5, "Fri")]
 
-def render_heatmap():
-    with open("data/contributions.json", "r", encoding="utf-8") as f:
-        data = json.load(f)
 
+def _group_weeks(days: list[dict]) -> list[list[tuple[int, datetime, dict]]]:
+    """Group contribution days into Sunday-first week columns."""
+    weeks: list[list[tuple[int, datetime, dict]]] = []
+    current_week: list[tuple[int, datetime, dict]] = []
+    for d in days:
+        dt = datetime.strptime(d["date"], "%Y-%m-%d")
+        dow = (dt.weekday() + 1) % 7  # Sun=0 .. Sat=6
+        if dow == 0 and current_week:
+            weeks.append(current_week)
+            current_week = []
+        current_week.append((dow, dt, d))
+    if current_week:
+        weeks.append(current_week)
+    return weeks[-53:]
+
+
+def _month_labels(weeks: list[list[tuple[int, datetime, dict]]]) -> list[tuple[int, str]]:
+    """Compute non-overlapping month labels aligned with week columns."""
+    labels: list[tuple[int, str]] = []
+    last_month: tuple[int, int] | None = None
+    last_col = -99
+
+    for col_idx, week in enumerate(weeks):
+        if col_idx >= len(weeks) - 1:
+            continue
+        # Prefer a day in the week that is the 1st of a month, otherwise week's first day
+        month_dt = next((dt for _, dt, _ in week if dt.day == 1), week[0][1])
+        ym = (month_dt.year, month_dt.month)
+        if ym != last_month and (col_idx - last_col >= 2):
+            labels.append((col_idx, month_dt.strftime("%b")))
+            last_month = ym
+            last_col = col_idx
+    return labels
+
+
+def render_heatmap(
+    input_path: str | Path = ROOT / "data" / "contributions.json",
+    output_path: str | Path = ROOT / "contrib-heatmap.svg",
+) -> None:
+    """Render compact animated SVG contribution heatmap matching GitHub dark terminal theme."""
+    static = os.environ.get("STATIC") == "1"
+    data = json.loads(Path(input_path).read_text(encoding="utf-8"))
+
+    username = data.get("username", "Regragui-Mohammed")
     days = data["days"]
     total = data["total"]
     streak = data["current_streak"]
     longest = data["longest_streak"]
 
-    weeks = []
-    current_week = []
-    for d in days:
-        dt = datetime.strptime(d["date"], "%Y-%m-%d")
-        dow = (dt.weekday() + 1) % 7
-        if dow == 0 and current_week:
-            weeks.append(current_week)
-            current_week = []
-        current_week.append((dow, d))
-    if current_week:
-        weeks.append(current_week)
-
-    weeks = weeks[-53:]
-    w, h = 860, 178
-    start_x, start_y = 32, 34
-    cell, gap = 12, 3.2
+    weeks = _group_weeks(days)
+    w, h = 860, 192
+    start_x, start_y = 56.0, 52.0
+    cell, gap = 11.6, 3.1
+    step = cell + gap
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
-        '  <style>',
-        '    @keyframes pop { 0% { opacity: 0; transform: translateY(-4px); } 100% { opacity: 1; transform: translateY(0); } }',
-        '    .box { opacity: 0; animation: pop 0.35s ease-out forwards; }',
-        '  </style>',
-        f'  <rect width="100%" height="100%" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
-        f'  <text x="32" y="21" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#c9d1d9">{total:,} contributions in the last year</text>',
-        f'  <text x="828" y="21" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">streak: {streak}d · best: {longest}d</text>',
+        "  <style>",
+        "    .t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }",
+        "    .l1 { fill: #0e4429; } .l2 { fill: #006d32; } .l3 { fill: #26a641; } .l4 { fill: #39d353; }",
     ]
+    if not static:
+        lines.extend([
+            "    @keyframes pop { 0% { opacity: 0; transform: translateY(-3px); } 100% { opacity: 1; transform: translateY(0); } }",
+            "    .c { opacity: 0; animation: pop 0.32s ease-out forwards; }",
+            "    @media (prefers-reduced-motion: reduce) { .c { opacity: 1 !important; animation: none !important; } }",
+        ])
+    lines.extend([
+        "  </style>",
+        f'  <rect width="{w}" height="{h}" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
+        f'  <text class="t" x="24" y="24" font-size="12" fill="#c9d1d9">{total:,} contributions in the last year</text>',
+        f'  <text class="t" x="836" y="24" text-anchor="end" font-size="11.5" fill="#8b949e">streak: {streak}d · best: {longest}d</text>',
+    ])
 
+    for col_idx, label in _month_labels(weeks):
+        x = start_x + col_idx * step
+        lines.append(f'  <text class="t" x="{x:.1f}" y="44" font-size="10.5" fill="#8b949e">{label}</text>')
+
+    for dow, name in WEEKDAY_LABELS:
+        y = start_y + dow * step + 9.2
+        lines.append(f'  <text class="t" x="24" y="{y:.1f}" font-size="10.5" fill="#8b949e">{name}</text>')
+
+    lines.append('  <g fill="#161b22">')
     for col_idx, week in enumerate(weeks):
-        for dow, d in week:
-            x = start_x + col_idx * (cell + gap)
-            y = start_y + dow * (cell + gap)
+        x = start_x + col_idx * step
+        if static:
+            lines.append("    <g>")
+        else:
+            lines.append(f'    <g class="c" style="animation-delay:{col_idx * 0.014:.3f}s">')
+        for dow, _, d in week:
+            y = start_y + dow * step
             lvl = min(len(PALETTE) - 1, max(0, d["level"]))
-            color = PALETTE[lvl]
-            delay = (col_idx + dow) * 0.015
-            lines.append(
-                f'  <rect class="box" x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.5" '
-                f'fill="{color}" style="animation-delay: {delay:.3f}s"/>'
-            )
+            cls = f' class="l{lvl}"' if lvl > 0 else ""
+            lines.append(f'      <rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.5"{cls}/>')
+        lines.append("    </g>")
+    lines.append("  </g>")
 
-    fy = 158
-    lines.append(f'  <text x="32" y="{fy}" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8b949e">@Regragui-Mohammed · auto-synced daily</text>')
-    lx = 715
-    lines.append(f'  <text x="{lx - 8}" y="{fy}" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8b949e">Less</text>')
+    fy = 175
+    lines.append(
+        f'  <text class="t" x="24" y="{fy}" font-size="11" fill="#8b949e">@{username} · auto-synced daily</text>'
+    )
+    lx = 735.0
+    lines.append(f'  <text class="t" x="{lx - 7:.0f}" y="{fy}" text-anchor="end" font-size="11" fill="#8b949e">Less</text>')
     for i, col in enumerate(PALETTE):
-        lines.append(f'  <rect x="{lx + i * 15}" y="{fy - 10}" width="11" height="11" rx="2" fill="{col}"/>')
-    lines.append(f'  <text x="{lx + len(PALETTE) * 15 + 6}" y="{fy}" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8b949e">More</text>')
-    lines.append('</svg>')
+        lines.append(f'  <rect x="{lx + i * 14.5:.1f}" y="{fy - 10}" width="11" height="11" rx="2" fill="{col}"/>')
+    lines.append(f'  <text class="t" x="836" y="{fy}" text-anchor="end" font-size="11" fill="#8b949e">More</text>')
+    lines.append("</svg>")
 
-    with open("contrib-heatmap.svg", "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-    print("Generated contrib-heatmap.svg")
+    out_path = Path(output_path)
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Generated {out_path} ({len(lines)} lines, {out_path.stat().st_size} bytes)")
+
 
 if __name__ == "__main__":
     render_heatmap()

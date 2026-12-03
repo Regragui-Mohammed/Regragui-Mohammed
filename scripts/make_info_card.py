@@ -1,5 +1,8 @@
 import html
 import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 
 ROWS = [
     ("OS", "Linux (systemd, nftables, POSIX ACLs) / Windows"),
@@ -13,49 +16,80 @@ ROWS = [
     ("Langs", "Arabic (Native), French (Fluent), English, German"),
 ]
 
-def make_info_card(output_path="info-card.svg"):
-    static = os.environ.get("STATIC") == "1"
-    w, h = 490, 382
+PALETTE_COLORS = [
+    "#161b22",
+    "#ff5f56",
+    "#39d353",
+    "#ffbd2e",
+    "#58a6ff",
+    "#bc8cff",
+    "#39c5cf",
+    "#c9d1d9",
+]
+
+
+def build_info_card(
+    w: int = 482,
+    h: int = 380,
+    offset_x: int = 0,
+    static: bool | None = None,
+) -> list[str]:
+    """Build reusable SVG <g> layers for the neofetch terminal info card."""
+    if static is None:
+        static = os.environ.get("STATIC") == "1"
+
+    font = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
-        f'  <rect width="100%" height="100%" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
-        # Terminal window dots
-        '  <circle cx="18" cy="18" r="5" fill="#ff5f56"/>',
-        '  <circle cx="36" cy="18" r="5" fill="#ffbd2e"/>',
-        '  <circle cx="54" cy="18" r="5" fill="#27c93f"/>',
-        '  <text x="245" y="22" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">regragui@github — zsh</text>',
-        '  <line x1="0" y1="36" x2="490" y2="36" stroke="#21262d" stroke-width="1"/>',
-        # Command prompt header
-        '  <text x="20" y="62" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#39d353">regragui@github</text>',
-        '  <text x="20" y="76" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#30363d">-------------------------------------------</text>',
+        f'  <g transform="translate({offset_x}, 0)">',
+        f'    <rect width="{w}" height="{h}" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>',
+        '    <circle cx="18" cy="18" r="5" fill="#ff5f56"/>',
+        '    <circle cx="36" cy="18" r="5" fill="#ffbd2e"/>',
+        '    <circle cx="54" cy="18" r="5" fill="#27c93f"/>',
+        f'    <text x="{w / 2:.0f}" y="22" text-anchor="middle" font-family="{font}" font-size="11.5" fill="#8b949e">regragui@github — zsh</text>',
+        f'    <line x1="0" y1="36" x2="{w}" y2="36" stroke="#21262d" stroke-width="1"/>',
+        f'    <text x="22" y="64" font-family="{font}" font-size="13" font-weight="bold" fill="#39d353">regragui@github</text>',
+        f'    <line x1="22" y1="75" x2="{w - 22}" y2="75" stroke="#21262d" stroke-width="1"/>',
     ]
 
-    start_y = 100
+    start_y = 102
     step_y = 26
     for i, (key, val) in enumerate(ROWS):
         y = start_y + i * step_y
-        delay = f"{0.15 + i * 0.10:.2f}s"
+        delay = f"{0.08 + i * 0.08:.2f}s"
         opacity = "1" if static else "0"
-        anim = "" if static else f'<animate attributeName="opacity" from="0" to="1" dur="0.35s" begin="{delay}" fill="freeze"/>'
+        anim = (
+            ""
+            if static
+            else f'<animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="{delay}" fill="freeze"/>'
+        )
         lines.append(
-            f'  <g opacity="{opacity}">{anim}'
-            f'<text x="20" y="{y}" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="bold" fill="#58a6ff">{html.escape(key)}:</text>'
-            f'<text x="82" y="{y}" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#c9d1d9">{html.escape(val)}</text>'
-            f'</g>'
+            f'    <g opacity="{opacity}">{anim}'
+            f'<text x="22" y="{y}" font-family="{font}" font-size="12" font-weight="bold" fill="#58a6ff">{html.escape(key)}:</text>'
+            f'<text x="82" y="{y}" font-family="{font}" font-size="12" fill="#c9d1d9">{html.escape(val)}</text>'
+            "</g>"
         )
 
-    # Color palette blocks (neofetch signature)
-    palette_colors = ["#161b22", "#ff5f56", "#39d353", "#ffbd2e", "#58a6ff", "#bc8cff", "#39c5cf", "#c9d1d9"]
-    py = start_y + len(ROWS) * step_y + 12
-    lines.append('  <g>')
-    for idx, col in enumerate(palette_colors):
-        lines.append(f'    <rect x="{20 + idx * 24}" y="{py}" width="24" height="14" fill="{col}"/>')
-    lines.append('  </g>')
-    lines.append('</svg>')
+    py = start_y + len(ROWS) * step_y + 6
+    lines.append("    <g>")
+    for idx, col in enumerate(PALETTE_COLORS):
+        lines.append(f'      <rect x="{22 + idx * 26}" y="{py}" width="26" height="14" fill="{col}"/>')
+    lines.append("    </g>")
+    lines.append("  </g>")
+    return lines
 
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-    print(f"Generated {output_path}")
+
+def make_info_card(output_path: str | Path = ROOT / "info-card.svg") -> None:
+    """Write standalone neofetch info card SVG."""
+    w, h = 482, 380
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+        *build_info_card(w=w, h=h),
+        "</svg>",
+    ]
+    out_path = Path(output_path)
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Generated {out_path} ({w}x{h})")
+
 
 if __name__ == "__main__":
     make_info_card()

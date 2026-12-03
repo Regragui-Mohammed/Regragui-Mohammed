@@ -1,2 +1,5 @@
-.venv/ 
-source-photo.jpg 
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+source-photo.jpg
