@@ -7,12 +7,17 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 
 # Ordered from dimmest to brightest visual density on a dark (#0d1117) background
-RAMP = " .'`:-=+*co#%@"
+RAMP = " .:-=+*co#%@"
 
 
 def _load_portrait_grid(input_path: Path, cols: int, rows: int) -> tuple[np.ndarray, np.ndarray]:
-    """Load prepped portrait and return normalized luminance and alpha grids."""
+    """Load prepped portrait, trim outer side margin for full shoulder width, and resample."""
     img = Image.open(input_path)
+    w_im, h_im = img.size
+    crop_x = int(w_im * 0.05)
+    crop_top = int(h_im * 0.02)
+    img = img.crop((crop_x, crop_top, w_im - crop_x, h_im))
+
     if "A" in img.getbands():
         la = img.convert("LA").resize((cols, rows), Image.Resampling.LANCZOS)
         arr = np.array(la, dtype=np.float32) / 255.0
@@ -24,7 +29,7 @@ def _load_portrait_grid(input_path: Path, cols: int, rows: int) -> tuple[np.ndar
 
     fg_mask = alpha >= 0.25
     if np.any(fg_mask):
-        lo, hi = np.percentile(lum[fg_mask], (4, 97))
+        lo, hi = np.percentile(lum[fg_mask], (3, 97))
         if hi > lo:
             lum = np.clip((lum - lo) / (hi - lo), 0.0, 1.0)
     return lum, alpha
@@ -34,8 +39,8 @@ def build_ascii_card(
     input_path: str | Path = ROOT / "data" / "source-prepped.png",
     w: int = 364,
     h: int = 380,
-    cols: int = 80,
-    rows: int = 41,
+    cols: int = 82,
+    rows: int = 39,
     offset_x: int = 0,
     static: bool | None = None,
 ) -> tuple[list[str], list[str]]:
@@ -44,8 +49,8 @@ def build_ascii_card(
         static = os.environ.get("STATIC") == "1"
 
     lum_grid, alp_grid = _load_portrait_grid(Path(input_path), cols, rows)
-    top_y = 46.0
-    line_h = 7.8
+    line_h = 8.0
+    top_y = 36.0 + (h - 36.0 - rows * line_h) / 2.0 - 2.0
 
     defs: list[str] = []
     if not static:
@@ -67,7 +72,7 @@ def build_ascii_card(
         '    <circle cx="54" cy="18" r="5" fill="#27c93f"/>',
         f'    <text x="{w / 2:.0f}" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">portrait.txt</text>',
         f'    <line x1="0" y1="36" x2="{w}" y2="36" stroke="#21262d" stroke-width="1"/>',
-        '    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.0" fill="#d0d7de" text-anchor="middle">',
+        '    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.1" fill="#d0d7de" text-anchor="middle">',
     ]
 
     cx = w / 2.0
@@ -79,8 +84,9 @@ def build_ascii_card(
                 row_chars.append("\u00a0")
             else:
                 brightness = float(lum_grid[r, c]) ** 0.78
-                idx = 1 + int(brightness * (len(RAMP) - 2))
-                row_chars.append(RAMP[max(1, min(len(RAMP) - 1, idx))])
+                # Floor foreground at ':' (idx 2) so dark suit shoulders stay solid against #0d1117
+                idx = 2 + int(brightness * (len(RAMP) - 3))
+                row_chars.append(RAMP[max(2, min(len(RAMP) - 1, idx))])
         y = top_y + (r + 1) * line_h
         clip_attr = "" if static else f' clip-path="url(#ascii-clip-{r})"'
         body.append(
