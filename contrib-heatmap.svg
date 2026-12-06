@@ -19,8 +19,8 @@
     @media (prefers-reduced-motion: reduce) { .c, .l4, .live { opacity: 1 !important; animation: none !important; } }
   </style>
   <rect width="860" height="192" rx="10" fill="#0d1117" stroke="url(#hm-sheen)" stroke-width="1"/>
-  <text class="t" x="24" y="24" font-size="12" fill="#c9d1d9">157 contributions in the last year</text>
-  <text class="t" x="836" y="24" text-anchor="end" font-size="11.5" fill="#8b949e">streak: 3d · best: 7d</text>
+  <text class="t" x="24" y="24" font-size="12" fill="#c9d1d9">158 contributions in the last year</text>
+  <text class="t" x="836" y="24" text-anchor="end" font-size="11.5" fill="#8b949e">streak: 4d · best: 7d</text>
   <text class="t" x="56.0" y="44" font-size="10.5" fill="#8b949e">Dec</text>
   <text class="t" x="114.8" y="44" font-size="10.5" fill="#8b949e">Jan</text>
   <text class="t" x="173.6" y="44" font-size="10.5" fill="#8b949e">Feb</text>
@@ -47,7 +47,7 @@
       <rect x="56.0" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.014s">
-      <rect x="70.7" y="52.0" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="70.7" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="70.7" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="70.7" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="70.7" y="96.1" width="11.6" height="11.6" rx="2.5"/>
@@ -56,7 +56,7 @@
       <rect x="70.7" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.028s">
-      <rect x="85.4" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="85.4" y="52.0" width="11.6" height="11.6" rx="2.5"/>
       <rect x="85.4" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="85.4" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="85.4" y="96.1" width="11.6" height="11.6" rx="2.5"/>
@@ -89,39 +89,39 @@
       <rect x="129.5" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="129.5" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="129.5" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="129.5" y="140.2" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="129.5" y="140.2" width="11.6" height="11.6" rx="2.5" class="l3"/>
     </g>
     <g class="c" style="animation-delay:0.084s">
-      <rect x="144.2" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="144.2" y="66.7" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="144.2" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="144.2" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="144.2" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="144.2" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="144.2" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="144.2" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="144.2" y="140.2" width="11.6" height="11.6" rx="2.5" class="l3"/>
+      <rect x="144.2" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.098s">
       <rect x="158.9" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="158.9" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="158.9" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="158.9" y="96.1" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="158.9" y="110.8" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="158.9" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="158.9" y="140.2" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="158.9" y="66.7" width="11.6" height="11.6" rx="2.5" class="l2"/>
+      <rect x="158.9" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="158.9" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="158.9" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="158.9" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="158.9" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
     </g>
     <g class="c" style="animation-delay:0.112s">
-      <rect x="173.6" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="173.6" y="66.7" width="11.6" height="11.6" rx="2.5" class="l2"/>
+      <rect x="173.6" y="52.0" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="173.6" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="173.6" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="173.6" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="173.6" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="173.6" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="173.6" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="173.6" y="96.1" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="173.6" y="110.8" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="173.6" y="125.5" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="173.6" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.126s">
       <rect x="188.3" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="188.3" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="188.3" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="188.3" y="66.7" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="188.3" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="188.3" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="188.3" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="188.3" y="125.5" width="11.6" height="11.6" rx="2.5"/>
@@ -223,7 +223,7 @@
       <rect x="350.0" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="350.0" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="350.0" y="110.8" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="350.0" y="125.5" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="350.0" y="125.5" width="11.6" height="11.6" rx="2.5" class="l2"/>
       <rect x="350.0" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.294s">
@@ -232,7 +232,7 @@
       <rect x="364.7" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="364.7" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="364.7" y="110.8" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="364.7" y="125.5" width="11.6" height="11.6" rx="2.5" class="l2"/>
+      <rect x="364.7" y="125.5" width="11.6" height="11.6" rx="2.5"/>
       <rect x="364.7" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.308s">
@@ -299,27 +299,27 @@
       <rect x="467.6" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.406s">
-      <rect x="482.3" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="482.3" y="66.7" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="482.3" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="482.3" y="96.1" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="482.3" y="110.8" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="482.3" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="482.3" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="482.3" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="482.3" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="482.3" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="482.3" y="125.5" width="11.6" height="11.6" rx="2.5"/>
       <rect x="482.3" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.420s">
-      <rect x="497.0" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="497.0" y="52.0" width="11.6" height="11.6" rx="2.5"/>
       <rect x="497.0" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="497.0" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="497.0" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="497.0" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="497.0" y="96.1" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="497.0" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="497.0" y="125.5" width="11.6" height="11.6" rx="2.5"/>
       <rect x="497.0" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.434s">
       <rect x="511.7" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="511.7" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="511.7" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="511.7" y="66.7" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="511.7" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="511.7" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="511.7" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="511.7" y="125.5" width="11.6" height="11.6" rx="2.5"/>
@@ -357,7 +357,7 @@
       <rect x="570.5" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="570.5" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="570.5" y="96.1" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="570.5" y="110.8" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="570.5" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="570.5" y="125.5" width="11.6" height="11.6" rx="2.5"/>
       <rect x="570.5" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
@@ -366,7 +366,7 @@
       <rect x="585.2" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="585.2" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="585.2" y="96.1" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="585.2" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="585.2" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="585.2" y="125.5" width="11.6" height="11.6" rx="2.5"/>
       <rect x="585.2" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
@@ -381,7 +381,7 @@
     </g>
     <g class="c" style="animation-delay:0.532s">
       <rect x="614.6" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="614.6" y="66.7" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="614.6" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="614.6" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="614.6" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="614.6" y="110.8" width="11.6" height="11.6" rx="2.5"/>
@@ -389,29 +389,29 @@
       <rect x="614.6" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.546s">
-      <rect x="629.3" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="629.3" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="629.3" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="629.3" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="629.3" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="629.3" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="629.3" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="629.3" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="629.3" y="140.2" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="629.3" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
     </g>
     <g class="c" style="animation-delay:0.560s">
-      <rect x="644.0" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="644.0" y="52.0" width="11.6" height="11.6" rx="2.5"/>
       <rect x="644.0" y="66.7" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="644.0" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="644.0" y="96.1" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="644.0" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="644.0" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="644.0" y="110.8" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="644.0" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="644.0" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="644.0" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="644.0" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.574s">
       <rect x="658.7" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="658.7" y="66.7" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="658.7" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="658.7" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="658.7" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="658.7" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="658.7" y="110.8" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="658.7" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="658.7" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="658.7" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
@@ -419,16 +419,16 @@
       <rect x="673.4" y="52.0" width="11.6" height="11.6" rx="2.5"/>
       <rect x="673.4" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="673.4" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="673.4" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="673.4" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="673.4" y="96.1" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="673.4" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="673.4" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="673.4" y="140.2" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="673.4" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
     </g>
     <g class="c" style="animation-delay:0.602s">
-      <rect x="688.1" y="52.0" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="688.1" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="688.1" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="688.1" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="688.1" y="96.1" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="688.1" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="688.1" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="688.1" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="688.1" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
@@ -437,24 +437,24 @@
       <rect x="702.8" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="702.8" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="702.8" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="702.8" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="702.8" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="702.8" y="110.8" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="702.8" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="702.8" y="125.5" width="11.6" height="11.6" rx="2.5"/>
       <rect x="702.8" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
     </g>
     <g class="c" style="animation-delay:0.630s">
       <rect x="717.5" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="717.5" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="717.5" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="717.5" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="717.5" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="717.5" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="717.5" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="717.5" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="717.5" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.644s">
-      <rect x="732.2" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="732.2" y="66.7" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="732.2" y="81.4" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="732.2" y="52.0" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="732.2" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="732.2" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="732.2" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="732.2" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="732.2" y="125.5" width="11.6" height="11.6" rx="2.5"/>
@@ -462,8 +462,8 @@
     </g>
     <g class="c" style="animation-delay:0.658s">
       <rect x="746.9" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="746.9" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="746.9" y="81.4" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="746.9" y="66.7" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="746.9" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="746.9" y="96.1" width="11.6" height="11.6" rx="2.5"/>
       <rect x="746.9" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="746.9" y="125.5" width="11.6" height="11.6" rx="2.5"/>
@@ -474,25 +474,25 @@
       <rect x="761.6" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="761.6" y="81.4" width="11.6" height="11.6" rx="2.5"/>
       <rect x="761.6" y="96.1" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="761.6" y="110.8" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="761.6" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="761.6" y="140.2" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="761.6" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="761.6" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="761.6" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
     </g>
     <g class="c" style="animation-delay:0.686s">
-      <rect x="776.3" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="776.3" y="66.7" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="776.3" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="776.3" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="776.3" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="776.3" y="96.1" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="776.3" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
       <rect x="776.3" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="776.3" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="776.3" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="776.3" y="125.5" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="776.3" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
     <g class="c" style="animation-delay:0.700s">
-      <rect x="791.0" y="52.0" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="791.0" y="66.7" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="791.0" y="52.0" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="791.0" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="791.0" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="791.0" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="791.0" y="110.8" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="791.0" y="96.1" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="791.0" y="110.8" width="11.6" height="11.6" rx="2.5"/>
       <rect x="791.0" y="125.5" width="11.6" height="11.6" rx="2.5"/>
       <rect x="791.0" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
@@ -500,19 +500,13 @@
       <rect x="805.7" y="52.0" width="11.6" height="11.6" rx="2.5"/>
       <rect x="805.7" y="66.7" width="11.6" height="11.6" rx="2.5"/>
       <rect x="805.7" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="805.7" y="96.1" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="805.7" y="110.8" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="805.7" y="125.5" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="805.7" y="140.2" width="11.6" height="11.6" rx="2.5"/>
+      <rect x="805.7" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="805.7" y="110.8" width="11.6" height="11.6" rx="2.5" class="l4"/>
+      <rect x="805.7" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
+      <rect x="805.7" y="140.2" width="11.6" height="11.6" rx="2.5" class="l1"/>
     </g>
     <g class="c" style="animation-delay:0.728s">
       <rect x="820.4" y="52.0" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="820.4" y="66.7" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="820.4" y="81.4" width="11.6" height="11.6" rx="2.5"/>
-      <rect x="820.4" y="96.1" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="820.4" y="110.8" width="11.6" height="11.6" rx="2.5" class="l4"/>
-      <rect x="820.4" y="125.5" width="11.6" height="11.6" rx="2.5" class="l1"/>
-      <rect x="820.4" y="140.2" width="11.6" height="11.6" rx="2.5"/>
     </g>
   </g>
   <circle class="live" cx="27.5" cy="171.5" r="3" fill="#39d353"/>
