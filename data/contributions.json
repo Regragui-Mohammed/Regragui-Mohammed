@@ -1,13 +1,13 @@
 {
   "username": "Regragui-Mohammed",
-  "updated_at": "2026-12-12T22:20:06.484183+00:00",
-  "total": 168,
-  "current_streak": 10,
-  "longest_streak": 10,
+  "updated_at": "2026-12-13T21:48:42.523282+00:00",
+  "total": 169,
+  "current_streak": 11,
+  "longest_streak": 11,
   "months": [
     {
       "name": "Dec",
-      "weeks": 4
+      "weeks": 3
     },
     {
       "name": "Jan",
@@ -52,44 +52,13 @@
     {
       "name": "Nov",
       "weeks": 5
+    },
+    {
+      "name": "Dec",
+      "weeks": 2
     }
   ],
   "days": [
-    {
-      "date": "2025-12-07",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-08",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-09",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-10",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-11",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-12",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-13",
-      "level": 0,
-      "count": 0
-    },
     {
       "date": "2025-12-14",
       "level": 1,
@@ -1907,6 +1876,11 @@
     },
     {
       "date": "2026-12-12",
+      "level": 1,
+      "count": 1
+    },
+    {
+      "date": "2026-12-13",
       "level": 0,
       "count": 0
     }
