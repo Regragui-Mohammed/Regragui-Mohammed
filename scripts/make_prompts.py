@@ -8,6 +8,8 @@ PROMPTS = [
     ("./contributions.sh", ROOT / "prompt-contrib.svg", 364, "c1"),
     ("whoami", ROOT / "prompt-whoami.svg", 282, "c2"),
     ("./skills.sh", ROOT / "prompt-skills.svg", 318, "c3"),
+    ("./projects.sh", ROOT / "prompt-projects.svg", 332, "c4"),
+    ("./contact.sh", ROOT / "prompt-contact.svg", 324, "c5"),
 ]
 
 

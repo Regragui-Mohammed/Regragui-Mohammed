@@ -14,11 +14,11 @@ ICONS = {
 }
 
 HEADERS = [
-    ("languages", "LANGUAGES", "7 TOOLS", "#58a6ff", "#102038", "code", 0.05),
+    ("languages", "LANGUAGES", "8 TOOLS", "#58a6ff", "#102038", "code", 0.05),
     ("ai", "AI · ML · DATA SCIENCE", "13 TOOLS", "#ffbd2e", "#261f0d", "ai", 0.15),
-    ("web", "BACKEND · FRONTEND", "9 TOOLS", "#bc8cff", "#1e1633", "layers", 0.25),
+    ("web", "BACKEND · FRONTEND", "10 TOOLS", "#bc8cff", "#1e1633", "layers", 0.25),
     ("secops", "LINUX · SECOPS", "9 TOOLS", "#ff7b72", "#2b1518", "shield", 0.35),
-    ("infra", "DATABASES · INFRA · QA", "8 TOOLS", "#39c5cf", "#0f242b", "db", 0.45),
+    ("infra", "DATA ENG · INFRA · QA", "12 TOOLS", "#39c5cf", "#0f242b", "db", 0.45),
 ]
 
 

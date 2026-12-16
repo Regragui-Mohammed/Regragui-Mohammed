@@ -11,8 +11,8 @@ ROWS = [
     ("Now", "2nd-Year Engineering Student | Seeking Summer '27"),
     ("Prev", "AI/ML Intern @ TAQA Morocco (Air-Gapped RAG)"),
     ("Stack", "Python, asyncio, PyTorch, scikit-learn, Docker"),
-    ("Infra", "TimescaleDB, asyncpg, mTLS, GPG RSA-4096, Grafana"),
-    ("Wins", "98.52% Ticket NLP | 95.0% Churn AUC | Zero-Trust"),
+    ("Infra", "TimescaleDB, Redis 7, dbt, DVC, mTLS, Grafana"),
+    ("Wins", "98.52% NLP | 95.0% AUC | Zero-Trust Lakehouse"),
     ("Langs", "Arabic (Native), French (Fluent), English, German"),
 ]
 

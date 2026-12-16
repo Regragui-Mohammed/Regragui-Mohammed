@@ -18,6 +18,7 @@ GROUPS = [
                 ("SQL", "4479A1", "postgresql", "white"),
                 ("JavaScript", "F7DF1E", "javascript", "black"),
                 ("Bash", "4EAA25", "gnubash", "white"),
+                ("Lua", "2C2D72", "lua", "white"),
                 ("HTML5", "E34F26", "html5", "white"),
                 ("CSS3", "1572B6", "css", "white"),
                 ("LaTeX", "008080", "latex", "white"),
@@ -59,6 +60,7 @@ GROUPS = [
                 ("asyncio", "3776AB", "python", "white"),
             ],
             [
+                ("WebSockets", "0F766E", "socketdotio", "white"),
                 ("asyncpg", "336791", "postgresql", "white"),
                 ("Pydantic_V2", "E92063", "pydantic", "white"),
                 ("React_Router", "CA4245", "reactrouter", "white"),
@@ -92,6 +94,12 @@ GROUPS = [
             [
                 ("TimescaleDB", "FDB515", "timescale", "black"),
                 ("PostgreSQL", "4169E1", "postgresql", "white"),
+                ("Redis_7", "DC382D", "redis", "white"),
+                ("dbt_Core", "FF694B", "dbt", "white"),
+            ],
+            [
+                ("Apache_Parquet", "50ABF1", "apacheparquet", "white"),
+                ("DVC", "945DD6", "dvc", "white"),
                 ("Docker", "2496ED", "docker", "white"),
                 ("Grafana", "F46800", "grafana", "white"),
             ],
